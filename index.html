@@ -1,164 +1,396 @@
-from pathlib import Path
-
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>بوابة الاكتشاف</title>
 <style>
-:root{--blue:#1769aa;--deep:#123b67;--sky:#eaf6ff;--ink:#18324b;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#f5fbff,#eaf5ff 55%,#fff);line-height:1.9}
-header{padding:48px 18px 38px;text-align:center;color:white;background:linear-gradient(135deg,#1266a8,#53a9e8);position:relative;overflow:hidden}
-header:before,header:after{content:"";position:absolute;border-radius:50%;background:#ffffff18}
-header:before{width:240px;height:240px;top:-120px;right:-55px}header:after{width:180px;height:180px;bottom:-110px;left:-35px}
-header h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 8px;position:relative}
-header p{margin:0 auto;max-width:720px;font-size:1.08rem;position:relative}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:13px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #173b5c12}
-nav a{color:var(--blue);text-decoration:none;font-weight:bold;padding:7px 13px;border-radius:22px}
-nav a:hover{background:var(--sky)}
-main{max-width:1100px;margin:auto;padding:22px 16px 50px}
-section{margin:26px 0;scroll-margin-top:82px}
-.section-title{text-align:center;color:var(--deep);margin:0 0 18px;font-size:1.65rem}
-.intro{background:white;border:1px solid #dceeff;border-radius:18px;padding:18px 22px;box-shadow:0 5px 18px #174b7510}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
-.card{background:white;border:1px solid #dceeff;border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #174b7510;transition:.2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 9px 23px #174b7520}
-.card img{width:100%;height:165px;object-fit:cover;display:block;background:#e8f4fc}
-.card .content{padding:14px 16px}
-.card h3{color:var(--blue);margin:0 0 7px;font-size:1.12rem}
-.card p{margin:0;font-size:.96rem}
-.tag{display:inline-block;background:#e8f4ff;color:#1769aa;border-radius:20px;padding:2px 10px;font-size:.8rem;margin-bottom:7px}
-.fact{background:linear-gradient(135deg,#fff,#edf7ff);border-right:5px solid #4da3df;padding:13px 16px;border-radius:12px;margin:10px 0}
-.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
-.panel{background:#fff;border:1px solid #dceeff;border-radius:16px;padding:17px}
-.panel h3{margin:0 0 8px;color:var(--blue)}
-ul{padding-right:22px;margin:8px 0}
-.quiz{background:#fff;border:1px solid #dceeff;border-radius:18px;padding:20px;max-width:760px;margin:auto}
-.question{padding:13px 0;border-bottom:1px solid #edf3f8}
-.question:last-of-type{border:0}
-.question p{font-weight:bold;margin:0 0 7px}
-label{display:block;padding:3px 0;cursor:pointer}
-button{background:var(--blue);color:#fff;border:0;border-radius:25px;padding:11px 24px;font-size:1rem;font-weight:bold;cursor:pointer;margin-top:12px}
-button:hover{background:var(--deep)}
-#result{font-weight:bold;color:var(--deep);margin-top:12px}
-footer{text-align:center;background:#123b67;color:#fff;padding:23px 15px}
-footer p{margin:3px}
-.small{font-size:.88rem;color:#55718b}
-@media(max-width:550px){header{padding:36px 14px}nav{gap:3px}nav a{padding:6px 9px;font-size:.9rem}.card img{height:150px}}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ color:#18324b;
+ background:linear-gradient(180deg,#f5fbff,#eaf5ff,#fff);
+ line-height:1.9
+}
+header{
+ padding:45px 18px;
+ text-align:center;
+ color:white;
+ background:linear-gradient(135deg,#1266a8,#53a9e8)
+}
+header h1{font-size:2.5rem;margin:0}
+header p{max-width:700px;margin:auto}
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:13px;
+ background:white;
+ position:sticky;
+ top:0;
+ z-index:5
+}
+nav a{
+ color:#1769aa;
+ text-decoration:none;
+ font-weight:bold;
+ padding:7px 12px
+}
+main{max-width:1100px;margin:auto;padding:20px 15px}
+section{margin:30px 0;scroll-margin-top:85px}
+.section-title{
+ text-align:center;
+ color:#123b67;
+ font-size:1.6rem
+}
+.intro,.panel,.card,.quiz{
+ background:white;
+ border:1px solid #dceeff;
+ border-radius:17px;
+ padding:17px;
+ box-shadow:0 5px 18px #174b7510
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:17px
+}
+.card{padding:0;overflow:hidden}
+.card img{
+ width:100%;
+ height:170px;
+ object-fit:cover;
+ display:block
+}
+.card .content{padding:14px}
+.card h3,.panel h3{color:#1769aa;margin:0 0 8px}
+.card p,.panel p{margin:0}
+.two-col{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:15px
+}
+.tag{
+ display:inline-block;
+ background:#e8f4ff;
+ color:#1769aa;
+ border-radius:20px;
+ padding:2px 10px;
+ font-size:.8rem
+}
+.fact{
+ background:#edf7ff;
+ border-right:5px solid #4da3df;
+ padding:13px;
+ border-radius:12px;
+ margin:10px 0
+}
+footer{
+ text-align:center;
+ background:#123b67;
+ color:white;
+ padding:23px
+}
+button{
+ background:#1769aa;
+ color:white;
+ border:0;
+ border-radius:25px;
+ padding:11px 24px;
+ cursor:pointer;
+ font-size:1rem
+}
+@media(max-width:550px){
+ header h1{font-size:2rem}
+ nav{gap:3px}
+ nav a{font-size:.85rem;padding:6px}
+}
 </style>
 </head>
 <body>
 <header>
 <h1>🌍 بوابة الاكتشاف</h1>
-<p>رحلة ممتعة بين أسرار الطبيعة، وعجائب الفضاء، والاختراعات التي غيّرت حياتنا. اكتشف معلومة جديدة في كل زيارة!</p>
+<p>رحلة ممتعة بين أسرار الطبيعة وعجائب الفضاء والاختراعات التي غيّرت العالم!</p>
 </header>
 <nav>
-<a href="#about">عن الموقع</a><a href="#facts">معلومات مدهشة</a><a href="#animals">عالم الحيوان</a><a href="#space">الفضاء</a><a href="#inventions">اختراعات</a><a href="#quiz">اختبر معلوماتك</a>
+<a href="#about">عن الموقع</a>
+<a href="#facts">معلومات مدهشة</a>
+<a href="#animals">عالم الحيوان</a>
+<a href="#space">الفضاء</a>
+<a href="#inventions">اختراعات</a>
+<a href="#quiz">الاختبار</a>
 </nav>
 <main>
 <section id="about">
 <h2 class="section-title">مرحباً بك في بوابة الاكتشاف</h2>
 <div class="intro">
-<p>هذا الموقع مساحة معرفية وترفيهية تجمع معلومات قصيرة ومفيدة عن العالم من حولنا. ستتعرف على كائنات غريبة، وظواهر طبيعية مدهشة، وأجرام سماوية بعيدة، واختراعات ساعدت الإنسان على التواصل والتعلّم والسفر.</p>
-<p>الهدف من الموقع هو تشجيع حب الاستطلاع والبحث والتعلّم بطريقة سهلة وممتعة. اقرأ الأقسام، شارك المعلومات مع أصدقائك، ثم جرّب الاختبار في نهاية الصفحة.</p>
+<p>هذا الموقع مساحة معرفية وترفيهية تجمع معلومات قصيرة ومفيدة عن العالم من حولنا.</p>
+<p>ستتعرف على كائنات غريبة وظواهر طبيعية مدهشة وأجرام سماوية واختراعات ساعدت الإنسان على التواصل والتعلم والسفر.</p>
+<p>هدفنا تشجيع حب الاستطلاع والبحث والتعلم بطريقة سهلة وممتعة.</p>
 </div>
 </section>
 
 <section id="facts">
 <h2 class="section-title">✨ معلومات مدهشة حول العالم</h2>
 <div class="grid">
-<article class="card"><img src="https://images.unsplash.com/photo-1545670723-196ed0954986?w=900" alt="أخطبوط في البحر"><div class="content"><span class="tag">كائنات بحرية</span><h3>الأخطبوط الذكي</h3><p>للأخطبوط ثلاثة قلوب، ويساعده دمه ذو اللون الأزرق على نقل الأكسجين. كما يستطيع تغيير لون جلده وملمسه ليختبئ أو يتواصل مع محيطه.</p></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900" alt="مياه المحيط"><div class="content"><span class="tag">محيطات</span><h3>المحيط الهادئ</h3><p>المحيط الهادئ أكبر محيطات الأرض، ويغطي مساحة شاسعة من سطح الكوكب. وتوجد فيه جزر كثيرة وتنوع كبير من الكائنات البحرية.</p></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1614732484003-ef9881555dc3?w=900" alt="كوكب زحل"><div class="content"><span class="tag">فضاء</span><h3>حلقات زحل</h3><p>يشتهر زحل بحلقاته الواسعة المكوّنة من قطع الجليد والصخور والغبار. وهو كوكب غازي ضخم، وله عدد كبير من الأقمار المعروفة.</p></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1736578147840-79cf4de70ff7?w=900" alt="نحل على خلية"><div class="content"><span class="tag">طبيعة</span><h3>النحل والعمل الجماعي</h3><p>يعيش النحل في مستعمرات منظمة، ولكل مجموعة أدوار تساعد على استمرار الخلية. ويساهم النحل في تلقيح كثير من النباتات والمحاصيل.</p></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900" alt="منظر طبيعي بعد المطر"><div class="content"><span class="tag">ظواهر طبيعية</span><h3>كيف يتكوّن قوس قزح؟</h3><p>يظهر قوس قزح عندما يمر ضوء الشمس داخل قطرات الماء، فينحني ويتحلل إلى ألوان متعددة. لذلك نراه غالباً بعد المطر عند وجود الشمس.</p></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="جبال وطبيعة"><div class="content"><span class="tag">كوكب الأرض</span><h3>الغلاف الجوي</h3><p>الغلاف الجوي طبقة من الغازات تحيط بالأرض. وهو يساعد على تنظيم درجة الحرارة، ويوفر الهواء الذي تحتاج إليه كائنات حية كثيرة.</p></div></article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1545670723-196ed0954986?w=900" alt="أخطبوط">
+<div class="content">
+<span class="tag">كائنات بحرية</span>
+<h3>الأخطبوط الذكي</h3>
+<p>للأخطبوط ثلاثة قلوب، ويستطيع تغيير لون جلده وملمسه للاختباء والتواصل مع محيطه.</p>
+</div></article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900" alt="المحيط">
+<div class="content">
+<span class="tag">محيطات</span>
+<h3>المحيط الهادئ</h3>
+<p>المحيط الهادئ أكبر محيطات الأرض، ويضم جزرًا كثيرة وتنوعًا كبيرًا من الكائنات البحرية.</p>
+</div></article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1614732484003-ef9881555dc3?w=900" alt="زحل">
+<div class="content">
+<span class="tag">فضاء</span>
+<h3>حلقات زحل</h3>
+<p>يشتهر زحل بحلقاته الواسعة المكوّنة من قطع الجليد والصخور والغبار.</p>
+</div></article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1736578147840-79cf4de70ff7?w=900" alt="النحل">
+<div class="content">
+<span class="tag">طبيعة</span>
+<h3>النحل والعمل الجماعي</h3>
+<p>يعيش النحل في مستعمرات منظمة، ويساهم في تلقيح كثير من النباتات والمحاصيل.</p>
+</div></article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900" alt="منظر طبيعي">
+<div class="content">
+<span class="tag">ظواهر طبيعية</span>
+<h3>قوس قزح</h3>
+<p>يظهر قوس قزح عندما يمر ضوء الشمس داخل قطرات الماء ويتحلل إلى ألوان متعددة.</p>
+</div></article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="الطبيعة">
+<div class="content">
+<span class="tag">كوكب الأرض</span>
+<h3>الغلاف الجوي</h3>
+<p>الغلاف الجوي طبقة من الغازات تحيط بالأرض، وتساعد على تنظيم درجة حرارتها.</p>
+</div></article>
+
 </div>
 </section>
 
 <section id="animals">
 <h2 class="section-title">🐾 أسرار من عالم الحيوان</h2>
 <div class="two-col">
-<div class="panel"><h3>🐬 الدلافين</h3><p>الدلافين ثدييات بحرية تتنفس الهواء من خلال فتحة أعلى الرأس. وهي تستخدم أصواتاً وصفارات للتواصل، ويمكنها التعاون أثناء البحث عن الطعام.</p></div>
-<div class="panel"><h3>🦒 الزرافة</h3><p>تُعد الزرافة أطول الحيوانات البرية، ويساعدها عنقها الطويل على الوصول إلى أوراق الأشجار العالية. ولها لسان طويل يساعدها على التقاط الطعام.</p></div>
-<div class="panel"><h3>🐧 البطريق</h3><p>البطاريق طيور لا تطير، لكنها سبّاحة ماهرة. وتساعدها أجنحتها التي تشبه الزعانف على الحركة في الماء والبحث عن الأسماك.</p></div>
-<div class="panel"><h3>🐝 لماذا النحل مهم؟</h3><p>ينقل النحل حبوب اللقاح بين الأزهار، وتساعد هذه العملية النباتات على إنتاج الثمار والبذور. لذلك يُعد وجود الملقحات مهماً للبيئة والزراعة.</p></div>
+
+<div class="panel">
+<h3>🐬 الدلافين</h3>
+<p>الدلافين ثدييات بحرية تتنفس الهواء، وتستخدم أصواتًا وصفارات للتواصل فيما بينها.</p>
+</div>
+
+<div class="panel">
+<h3>🦒 الزرافة</h3>
+<p>الزرافة أطول الحيوانات البرية، ويساعدها عنقها الطويل على الوصول إلى أوراق الأشجار العالية.</p>
+</div>
+
+<div class="panel">
+<h3>🐧 البطريق</h3>
+<p>البطاريق طيور لا تطير، لكنها سبّاحة ماهرة وتستخدم أجنحتها للحركة في الماء.</p>
+</div>
+
+<div class="panel">
+<h3>🐝 أهمية النحل</h3>
+<p>يساعد النحل النباتات على إنتاج الثمار والبذور عن طريق نقل حبوب اللقاح بين الأزهار.</p>
+</div>
+
 </div>
 </section>
 
 <section id="space">
 <h2 class="section-title">🚀 رحلة إلى الفضاء</h2>
 <div class="two-col">
-<div class="panel"><h3>الشمس نجم وليست كوكباً</h3><p>الشمس نجم يقع في مركز المجموعة الشمسية، وتدور حولها الكواكب. وهي المصدر الأساسي للضوء والحرارة على الأرض.</p></div>
-<div class="panel"><h3>القمر والأرض</h3><p>القمر هو القمر الطبيعي للأرض. نرى أشكاله المختلفة خلال الشهر بسبب تغيّر الجزء المضاء الذي نراه منه أثناء دورانه حول الأرض.</p></div>
-<div class="panel"><h3>اليوم على المريخ</h3><p>يشبه طول اليوم على المريخ طول اليوم على الأرض، لكنه أطول بقليل. ويُعرف المريخ بلونه الأحمر بسبب وجود معادن غنية بالحديد في تربته.</p></div>
-<div class="panel"><h3>استكشاف الفضاء</h3><p>تساعد الأقمار الصناعية والمسابير والمركبات الفضائية العلماء على دراسة الكواكب والنجوم والطقس والاتصالات من خارج الأرض.</p></div>
+
+<div class="panel">
+<h3>الشمس نجم</h3>
+<p>الشمس نجم يقع في مركز المجموعة الشمسية، وهي المصدر الأساسي للضوء والحرارة على الأرض.</p>
+</div>
+
+<div class="panel">
+<h3>القمر والأرض</h3>
+<p>القمر هو القمر الطبيعي للأرض، ونرى أشكاله المختلفة بسبب دورانه حول الأرض.</p>
+</div>
+
+<div class="panel">
+<h3>كوكب المريخ</h3>
+<p>يُعرف المريخ بلونه الأحمر بسبب وجود معادن غنية بالحديد في تربته.</p>
+</div>
+
+<div class="panel">
+<h3>استكشاف الفضاء</h3>
+<p>تساعد المركبات والأقمار الصناعية العلماء على دراسة الكواكب والنجوم والطقس.</p>
+</div>
+
 </div>
 </section>
-
 <section id="inventions">
 <h2 class="section-title">💡 اختراعات غيّرت العالم</h2>
 <div class="grid">
-<article class="card"><img src="https://images.unsplash.com/photo-1763951156236-eb5b3909c05f?w=900" alt="آلة طباعة"><div class="content"><h3>آلة الطباعة</h3><p>ساعدت الطباعة على إنتاج الكتب والمواد المكتوبة بأعداد أكبر ووقت أقل، مما سهّل انتشار المعرفة والتعليم بين الناس.</p></div></article>
-<article class="card"><img src="https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-2up-260909_inline.jpg.large.jpg" alt="هاتف ذكي"><div class="content"><h3>الهاتف الذكي</h3><p>جمع الهاتف الذكي وظائف كثيرة في جهاز واحد، مثل الاتصال والتصوير والتعلّم واستخدام الخرائط والوصول إلى المعلومات.</p></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900" alt="تقنيات إلكترونية"><div class="content"><h3>الإنترنت</h3><p>أصبح الإنترنت وسيلة مهمة لتبادل المعلومات والتواصل والتعلّم والعمل. ويعتمد استخدامه الآمن على حماية الخصوصية والتحقق من المعلومات.</p></div></article>
-<article class="card"><img src="https://images.pexels.com/photos/11935251/pexels-photo-11935251.jpeg" alt="طائرة ركاب"><div class="content"><h3>الطائرة</h3><p>غيّرت الطائرات وسائل السفر، إذ جعلت الوصول إلى بلدان بعيدة أسرع. كما تُستخدم في نقل البضائع والإغاثة والبحث العلمي.</p></div></article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1763951156236-eb5b3909c05f?w=900" alt="آلة طباعة">
+<div class="content">
+<h3>آلة الطباعة</h3>
+<p>ساعدت الطباعة على نشر الكتب والمعرفة والتعليم بين الناس.</p>
+</div></article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900" alt="هاتف ذكي">
+<div class="content">
+<h3>الهاتف الذكي</h3>
+<p>جمع الهاتف الذكي الاتصال والتصوير والتعلم والخرائط في جهاز واحد.</p>
+</div></article>
+
+<article class="card">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900" alt="تقنيات إلكترونية">
+<div class="content">
+<h3>الإنترنت</h3>
+<p>أصبح الإنترنت وسيلة مهمة للتواصل وتبادل المعلومات والتعلم.</p>
+</div></article>
+
+<article class="card">
+<img src="https://images.pexels.com/photos/11935251/pexels-photo-11935251.jpeg" alt="طائرة">
+<div class="content">
+<h3>الطائرة</h3>
+<p>جعلت الطائرات السفر إلى البلدان البعيدة أسرع وأسهل.</p>
+</div></article>
+
 </div>
 </section>
 
 <section>
 <h2 class="section-title">📚 هل تعلم؟</h2>
-<div class="fact">أن الماء يغطي نحو 71% من سطح كوكب الأرض.</div>
-<div class="fact">أن الضوء القادم من الشمس يستغرق حوالي 8 دقائق و20 ثانية ليصل إلى الأرض.</div>
-<div class="fact">أن النباتات تصنع غذاءها باستخدام ضوء الشمس في عملية تُسمّى البناء الضوئي.</div>
-<div class="fact">أن القارة القطبية الجنوبية تُعد أبرد قارات العالم، كما أنها من أكثر المناطق جفافاً.</div>
-<div class="fact">أن بصمات أصابع كل إنسان تختلف عن بصمات الآخرين، ولذلك تُستخدم في بعض وسائل التعرّف.</div>
+<div class="fact">الماء يغطي نحو 71% من سطح الأرض.</div>
+<div class="fact">يستغرق ضوء الشمس حوالي 8 دقائق و20 ثانية للوصول إلى الأرض.</div>
+<div class="fact">تصنع النباتات غذاءها باستخدام ضوء الشمس.</div>
+<div class="fact">القارة القطبية الجنوبية أبرد قارات العالم.</div>
+<div class="fact">تختلف بصمات أصابع الإنسان من شخص لآخر.</div>
 </section>
 
 <section id="quiz">
 <h2 class="section-title">🧠 اختبر معلوماتك</h2>
 <div class="quiz">
-<p>اختر الإجابة الصحيحة لكل سؤال، ثم اضغط على «اعرف نتيجتي».</p>
+<p>اختر الإجابة الصحيحة ثم اضغط على اعرف نتيجتي.</p>
+
 <form id="quizForm">
-<div class="question"><p>1. ما أكبر محيط على الأرض؟</p><label><input type="radio" name="q1" value="0"> المحيط الهندي</label><label><input type="radio" name="q1" value="1"> المحيط الهادئ</label><label><input type="radio" name="q1" value="0"> المحيط المتجمد الشمالي</label></div>
-<div class="question"><p>2. كم قلباً للأخطبوط؟</p><label><input type="radio" name="q2" value="1"> ثلاثة قلوب</label><label><input type="radio" name="q2" value="0"> قلب واحد</label><label><input type="radio" name="q2" value="0"> قلبان</label></div>
-<div class="question"><p>3. ما اسم النجم الذي يضيء الأرض نهاراً؟</p><label><input type="radio" name="q3" value="0"> القمر</label><label><input type="radio" name="q3" value="1"> الشمس</label><label><input type="radio" name="q3" value="0"> زحل</label></div>
-<div class="question"><p>4. ما فائدة النحل للنباتات؟</p><label><input type="radio" name="q4" value="1"> يساعد في التلقيح</label><label><input type="radio" name="q4" value="0"> يمنع نموها</label><label><input type="radio" name="q4" value="0"> يحولها إلى صخور</label></div>
-<div class="question"><p>5. ما الكوكب المعروف بلونه الأحمر؟</p><label><input type="radio" name="q5" value="0"> الزهرة</label><label><input type="radio" name="q5" value="0"> نبتون</label><label><input type="radio" name="q5" value="1"> المريخ</label></div>
-<div class="question"><p>6. ما الذي يساعد على ظهور قوس قزح؟</p><label><input type="radio" name="q6" value="0"> ضوء القمر فقط</label><label><input type="radio" name="q6" value="1"> ضوء الشمس وقطرات الماء</label><label><input type="radio" name="q6" value="0"> الرياح فقط</label></div>
-<div class="question"><p>7. ما فائدة الغلاف الجوي؟</p><label><input type="radio" name="q7" value="1"> يساعد على حماية الأرض وتنظيم حرارتها</label><label><input type="radio" name="q7" value="0"> يجعل الأرض بلا هواء</label><label><input type="radio" name="q7" value="0"> يوقف دوران الأرض</label></div>
-<div class="question"><p>8. ما الاختراع الذي سهّل تبادل المعلومات عالمياً؟</p><label><input type="radio" name="q8" value="0"> البوصلة وحدها</label><label><input type="radio" name="q8" value="1"> الإنترنت</label><label><input type="radio" name="q8" value="0"> المصباح فقط</label></div>
+
+<div class="question">
+<p>1. ما أكبر محيط على الأرض؟</p>
+<label><input type="radio" name="q1" value="0"> الهندي</label>
+<label><input type="radio" name="q1" value="1"> الهادئ</label>
+<label><input type="radio" name="q1" value="0"> المتجمد الشمالي</label>
+</div>
+
+<div class="question">
+<p>2. كم قلباً للأخطبوط؟</p>
+<label><input type="radio" name="q2" value="1"> ثلاثة</label>
+<label><input type="radio" name="q2" value="0"> واحد</label>
+<label><input type="radio" name="q2" value="0"> اثنان</label>
+</div>
+
+<div class="question">
+<p>3. ما النجم الذي يضيء الأرض؟</p>
+<label><input type="radio" name="q3" value="1"> الشمس</label>
+<label><input type="radio" name="q3" value="0"> القمر</label>
+<label><input type="radio" name="q3" value="0"> زحل</label>
+</div>
+
+<div class="question">
+<p>4. ما فائدة النحل؟</p>
+<label><input type="radio" name="q4" value="1"> تلقيح النباتات</label>
+<label><input type="radio" name="q4" value="0"> منع نمو النباتات</label>
+<label><input type="radio" name="q4" value="0"> تجفيف البحار</label>
+</div>
+
+<div class="question">
+<p>5. ما الكوكب الأحمر؟</p>
+<label><input type="radio" name="q5" value="1"> المريخ</label>
+<label><input type="radio" name="q5" value="0"> الزهرة</label>
+<label><input type="radio" name="q5" value="0"> نبتون</label>
+</div>
+
+<div class="question">
+<p>6. كيف يظهر قوس قزح؟</p>
+<label><input type="radio" name="q6" value="1"> ضوء الشمس وقطرات الماء</label>
+<label><input type="radio" name="q6" value="0"> الرياح فقط</label>
+<label><input type="radio" name="q6" value="0"> ضوء القمر فقط</label>
+</div>
+
+<div class="question">
+<p>7. ما فائدة الغلاف الجوي؟</p>
+<label><input type="radio" name="q7" value="1"> يساعد على حماية الأرض وتنظيم حرارتها</label>
+<label><input type="radio" name="q7" value="0"> يوقف دوران الأرض</label>
+<label><input type="radio" name="q7" value="0"> يمنع وجود الهواء</label>
+</div>
+
+<div class="question">
+<p>8. ما الاختراع الذي سهّل تبادل المعلومات؟</p>
+<label><input type="radio" name="q8" value="1"> الإنترنت</label>
+<label><input type="radio" name="q8" value="0"> المصباح</label>
+<label><input type="radio" name="q8" value="0"> البوصلة</label>
+</div>
+
 <button type="button" onclick="checkQuiz()">اعرف نتيجتي</button>
 <button type="reset" onclick="document.getElementById('result').textContent=''">إعادة الاختبار</button>
 </form>
-<div id="result" aria-live="polite"></div>
+
+<div id="result"></div>
 </div>
 </section>
 </main>
+
 <footer>
 <p><strong>بوابة الاكتشاف</strong> — المعرفة تبدأ بسؤال!</p>
 <p>إعداد الطالب: فاضل جمعه الحراصي</p>
 <p>الصف: 10/5 | المادة: تقنية المعلومات</p>
-<p class="small" style="color:#d5eaff">محتوى تعليمي مبسّط للتعلّم والاستكشاف</p>
+<p>محتوى تعليمي مبسّط للتعلّم والاستكشاف</p>
 </footer>
+
 <script>
 function checkQuiz(){
- let score=0,answered=0;
+ let score=0;
+ let answered=0;
+
  for(let i=1;i<=8;i++){
   const chosen=document.querySelector('input[name="q'+i+'"]:checked');
-  if(chosen){answered++;score+=Number(chosen.value);}
+  if(chosen){
+   answered++;
+   score+=Number(chosen.value);
+  }
  }
+
  const result=document.getElementById('result');
- if(answered<8){result.textContent='أجبت عن '+answered+' من 8 أسئلة. أكمل جميع الأسئلة أولاً.';return;}
- let message=score===8?'ممتاز! إجاباتك كلها صحيحة.':score>=6?'أحسنت! لديك معلومات رائعة.':score>=4?'عمل جيد! واصل القراءة والتعلّم.':'لا بأس، اقرأ الأقسام وحاول مرة أخرى.';
+
+ if(answered<8){
+  result.textContent='أكمل جميع الأسئلة أولاً.';
+  return;
+ }
+
+ let message=score===8?'ممتاز! كل إجاباتك صحيحة.':
+ score>=6?'أحسنت! لديك معلومات رائعة.':
+ score>=4?'عمل جيد! واصل التعلم.':
+ 'حاول مرة أخرى بعد قراءة المعلومات.';
+
  result.textContent='نتيجتك: '+score+' من 8 — '+message;
 }
 </script>
-</body>
-</html>'''
 
-path = Path("/mnt/data/index.html")
-path.write_text(html, encoding="utf-8")
-print(f"تم تجهيز ملف الموقع المحدّث: {path}")
+</body>
+</html>
